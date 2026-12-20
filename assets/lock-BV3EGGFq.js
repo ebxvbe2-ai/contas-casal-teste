@@ -1,6 +1,0 @@
-import{a as e,n as t,t as n}from"./firebase-BTm7_alf.js";import{n as r,o as i,r as a}from"./index-BLBqJr5Q.js";function o(){let o=document.getElementById(`app`);o.innerHTML=`<main><h1>Finanças RW$</h1>
-    <form class="card"><p><label for="code"><b>Código secreto do casal</b></label></p>
-    <p class="mute">Cole o código. Só precisa fazer isso uma vez neste aparelho.</p>
-    <input id="code" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
-    <p role="alert" style="color:var(--bad);min-height:1.4em"></p>
-    <button class="btn">Entrar</button></form></main>`;let s=o.querySelector(`form`),c=s.querySelector(`input`),l=s.querySelector(`[role=alert]`),u=s.querySelector(`button`);s.addEventListener(`submit`,async o=>{o.preventDefault();let s=a(c.value);if(!r.test(s))return void(l.textContent=`Código incompleto. Cole o código inteiro.`);u.disabled=!0,l.textContent=`Conferindo…`;try{if((await t(e(n,`households`,s,`meta`,`settings`))).exists())return i(s),location.reload();l.textContent=`Código não confere.`}catch(e){l.textContent=e.code===`permission-denied`?`Código não confere.`:`Sem internet. Tente de novo.`}u.disabled=!1})}export{o as showLock};
