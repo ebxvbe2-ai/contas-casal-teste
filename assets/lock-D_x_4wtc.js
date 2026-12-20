@@ -1,4 +1,4 @@
-import{a as e,n as t,t as n}from"./firebase-BTm7_alf.js";import{i as r,r as i,s as a}from"./index-DsqeygrU.js";function o(){let o=document.getElementById(`app`);o.innerHTML=`<main><h1>Finanças RW$</h1>
+import{a as e,n as t,t as n}from"./firebase-BTm7_alf.js";import{i as r,r as i,s as a}from"./index-VAqpXVDw.js";function o(){let o=document.getElementById(`app`);o.innerHTML=`<main><h1>Finanças RW$</h1>
     <form class="card"><p><label for="code"><b>Código secreto do casal</b></label></p>
     <p class="mute">Cole o código. Só precisa fazer isso uma vez neste aparelho.</p>
     <input id="code" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
