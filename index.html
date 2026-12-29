@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#cf3a22">
+<title>Letra no vinil</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23120e0d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23cf3a22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--verm:#cf3a22;--preto:#120e0d;--gelo:#eef6f7;--claro:#fff3ec}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--verm);color:var(--claro);font:500 17px/1.45 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:46px;padding:0 18px;border-radius:23px;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,p{margin:0}
+.tela{min-height:100dvh;padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+/* início */
+#inicio{display:flex;flex-direction:column;align-items:center;gap:22px;overflow:hidden;text-align:center}
+#inicio h1{font-size:clamp(40px,12vw,60px);line-height:1;letter-spacing:-.03em}
+#inicio header p{margin-top:10px;max-width:30ch}
+.disco{position:relative;flex:none;width:min(112vw,58dvh,560px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:auto 0}
+.disco::before{content:"";position:absolute;inset:0;border-radius:50%;
+ background:repeating-radial-gradient(circle,#0000 0 5px,#ffffff0d 5px 6px),conic-gradient(from 20deg,#120e0d,#3a302d 8%,#120e0d 17%,#120e0d 50%,#3a302d 58%,#120e0d 67%)}
+#ouvir{position:relative;width:44%;height:44%;border-radius:50%;background:var(--claro);color:var(--preto);font-weight:700;font-size:clamp(20px,5.6vw,27px);line-height:1.05;padding:0 8px}
+#ouvir:active{background:#fff}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.links button{background:#0003}
+@media(max-width:600px) and (orientation:portrait){.links{display:grid;grid-template-columns:1fr 1fr;width:100%}.links button{padding:0 6px;font-size:16px}}
+.nota{font-size:14px;line-height:1.4;max-width:42ch}
+/* tocando */
+#tocando{background:var(--preto);color:var(--gelo);height:100dvh;display:flex;flex-direction:column;gap:14px}
+.topo{display:flex;align-items:center;gap:14px}
+#capa,#semcapa{flex:none;width:68px;height:68px;border-radius:6px;object-fit:cover;background:var(--verm)}
+#semcapa{display:grid;place-items:center}
+#semcapa::after{content:"";width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,var(--claro) 0 5px,var(--preto) 6px)}
+.quem{flex:1}
+.quem b{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.quem span{display:block;font-size:15px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#estado{display:flex;align-items:center;gap:10px;font-size:15px;min-height:24px}
+#nivel{flex:none;width:44px;height:6px;border-radius:3px;background:#ffffff26;overflow:hidden}
+#nivel i{display:block;height:100%;width:100%;background:var(--verm);transform-origin:left;transform:scaleX(0)}
+#letra{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask:linear-gradient(#0000,#000 14%,#000 82%,#0000);mask:linear-gradient(#0000,#000 14%,#000 82%,#0000)}
+#letra::-webkit-scrollbar{display:none}
+#letra p{font-size:clamp(25px,7vw,38px);font-weight:700;line-height:1.16;padding:9px 0;opacity:.28;transition:opacity .25s;text-wrap:balance}
+#letra p.on{opacity:1}
+#letra.solta p{opacity:.9;font-size:21px;font-weight:500;padding:4px 0}
+#letra::before,#letra::after{content:"";display:block;height:34%}
+#letra.solta::before,#letra.solta::after{height:12%}
+.barra{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:center;font-size:14px}
+.barra button,.acoes button{background:#ffffff1f}
+.acoes{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px}
+.acoes button{padding:0 4px;font-size:15px;white-space:nowrap}
+.acoes #irholo{background:var(--verm);color:#fff;font-weight:700}
+/* holograma */
+#holo{position:fixed;inset:0;z-index:5;background:#000;color:var(--gelo);display:grid;place-items:center;overflow:hidden}
+#cena{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vmin;padding:7vmin max(6vmin,env(safe-area-inset-left));text-align:center}
+#cena.deitado{transform:scaleY(-1)}#cena.espelho{transform:scaleX(-1)}
+#agora{font-weight:700;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 0 .5em #9fe6f066;overflow-wrap:anywhere}
+#depois{font-size:clamp(17px,4.2vmin,30px);opacity:.45;text-wrap:balance}
+#hbar{position:absolute;inset:auto 0 0;padding:14px 14px max(16px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:8px;background:#000c}
+#hbar button{background:#2b2b2b;color:#fff}
+/* painéis */
+dialog{border:0;padding:0;margin:auto;width:min(94vw,520px);max-height:90dvh;border-radius:18px;background:var(--claro);color:var(--preto);overflow:auto}
+dialog::backdrop{background:#000a}
+.corpo{padding:22px 20px 20px;display:grid;gap:14px}
+.corpo h2{font-size:27px;line-height:1.1;letter-spacing:-.02em}
+.corpo form{display:flex;gap:8px}
+.corpo input{flex:1;width:100%;min-height:48px;border:2px solid var(--preto);border-radius:10px;background:#fff;padding:0 12px;font-size:17px}
+.corpo button{background:#120e0d14}
+.corpo .forte{background:var(--preto);color:var(--claro);font-weight:700;border-radius:23px}
+.corpo ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.corpo svg{width:100%;height:auto;display:block;background:var(--preto);border-radius:12px}
+#lista{display:grid;gap:6px}
+#lista button{border-radius:10px;padding:9px 12px;text-align:left;line-height:1.25}
+#lista small{display:block;font-size:14px;opacity:.75}
+@media(min-width:800px){#tocando>*{width:min(100%,820px);margin-inline:auto}}
+@media(orientation:landscape) and (max-height:480px){
+ #inicio{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;column-gap:30px;row-gap:8px}
+ #inicio .disco{grid-column:2;grid-row:1/4;width:84dvh;margin:0}.links{justify-content:flex-start}
+ #letra p{padding:5px 0;font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.disco::before{animation:g 6s linear infinite}@keyframes g{to{rotate:360deg}}}
+h2:focus{outline:0}
+</style>
+</head>
+<body>
+<main id="inicio" class="tela">
+  <header><h1>Letra no vinil</h1><p>Ponha o disco pra tocar e deixe o celular perto da caixa de som.</p></header>
+  <div class="disco"><button id="ouvir">Ouvir<br>o vinil</button></div>
+  <div class="links">
+    <button id="abrebusca">Buscar pelo nome</button>
+    <button id="exemplo">Testar sem vinil</button>
+    <button id="abremontar">Montar holograma</button>
+    <button id="abrechave">Ajustes</button>
+  </div>
+  <p class="nota">Ao ouvir, trechos de 10 segundos de som vão para a AudD, o serviço que acha a música.</p>
+</main>
+
+<section id="tocando" class="tela" hidden>
+  <div class="topo">
+    <img id="capa" alt="Capa do disco" hidden><div id="semcapa" aria-hidden="true"></div>
+    <div class="quem"><b id="titulo">Ouvindo…</b><span id="artista"></span></div>
+  </div>
+  <div id="estado"><div id="nivel" aria-hidden="true"><i></i></div><span id="msg" role="status"></span></div>
+  <div id="letra"></div>
+  <div class="barra"><button id="menos">Atrasar</button><span id="ajuste">Letra no tempo</span><button id="mais">Adiantar</button></div>
+  <div class="acoes"><button id="sair">Parar</button><button id="denovo">Ouvir de novo</button><button id="irholo">Holograma</button></div>
+</section>
+
+<section id="holo" hidden>
+  <div id="cena"><div id="agora"></div><div id="depois"></div></div>
+  <div id="hbar"><button id="vira"></button><button id="hmenos">Atrasar</button><button id="hmais">Adiantar</button><button id="hsair">Sair</button></div>
+</section>
+
+<dialog id="dbusca"><div class="corpo">
+  <h2 id="btit">Qual música?</h2>
+  <form id="fbusca"><input id="q" aria-label="Música e artista" placeholder="Música e artista" enterkeyhint="search" autocomplete="off"><button class="forte">Buscar</button></form>
+  <p id="bmsg" role="status"></p><div id="lista"></div>
+  <button id="comeca" class="forte" hidden>Começou agora</button>
+  <button data-fecha>Fechar</button>
+</div></dialog>
+
+<dialog id="dmontar"><div class="corpo">
+  <h2 tabindex="-1" autofocus>Montar o holograma</h2>
+  <svg viewBox="0 0 400 220" role="img" aria-label="Celular deitado com a tela para cima e, sobre ele, um acrílico inclinado em 45 graus com a borda de cima virada para você. A letra aparece em pé, atrás do acrílico.">
+    <rect x="150" y="180" width="140" height="10" rx="4" fill="#eef6f7"/><text x="220" y="209" fill="#eef6f7" font-size="14" text-anchor="middle">Celular, tela para cima</text>
+    <path d="M150 38 290 178" stroke="#9fe6f0" stroke-width="5" stroke-linecap="round"/><text x="168" y="30" fill="#9fe6f0" font-size="14">Acrílico a 45°</text>
+    <path d="M220 176V112H72" fill="none" stroke="#ff7a5f" stroke-width="3" stroke-dasharray="6 5"/><path d="M80 104 68 112l12 8" fill="none" stroke="#ff7a5f" stroke-width="3"/>
+    <path d="M22 112q20-20 40 0-20 20-40 0z" fill="#eef6f7"/><circle cx="42" cy="112" r="6" fill="#120e0d"/><text x="42" y="146" fill="#eef6f7" font-size="14" text-anchor="middle">Você</text>
+    <path d="M332 48V176" stroke="#eef6f7" stroke-width="3" stroke-dasharray="3 6"/><text x="332" y="36" fill="#eef6f7" font-size="14" text-anchor="middle">Letra flutua</text>
+  </svg>
+  <ol><li>Deite o celular, com a tela para cima e o brilho no máximo.</li><li>Apoie um acrílico transparente a 45°, com a borda de cima virada para você.</li><li>Apague a luz e toque em Holograma.</li><li>Se a letra sair virada, toque na tela e troque o modo.</li></ol>
+  <p>Sem acrílico? A tampa transparente de uma caixa de CD serve.</p>
+  <button data-fecha class="forte">Entendi</button>
+</div></dialog>
+
+<dialog id="dchave"><div class="corpo">
+  <h2 tabindex="-1" autofocus>Ajustes</h2>
+  <p>Sem chave, a AudD libera até 10 buscas por dia. A página busca só quando a música muda, para render mais.</p>
+  <p><label for="chave">Chave da AudD (opcional)</label></p>
+  <input id="chave" type="password" autocomplete="off" spellcheck="false">
+  <p class="nota">A chave some quando você fecha a página. Ela não fica guardada.</p>
+  <button data-fecha class="forte">Pronto</button>
+</div></dialog>
+
+<script src="motor.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), agoraMs = () => performance.now();
+const ler = (k, p) => { try { return localStorage.getItem(k) ?? p } catch { return p } };
+const guarda = (k, v) => { try { localStorage.setItem(k, v) } catch {} };
+const CLIPE = 10, GRATIS = 10;
+let sessao = 0, musica = null, inicio = 0, idx = -2, ajuste = Number(ler('vl-ajuste', 0)) || 0;
+let mic = null, coletor = null, ocupado = false, erros = 0, proxima = Infinity, ultima = -1e9, media = 0, baixo = 0, houveVao = false, trava = null, escolhida = null, rolou = 0;
+
+const diz = t => { $('msg').textContent = t };
+const temMic = () => !!mic;
+const pos = () => (agoraMs() - inicio) / 1000 + ajuste;
+
+function contaUso() {
+  const h = new Date().toLocaleDateString('sv'), [d, n] = ler('vl-uso', '|0').split('|');
+  const t = (d === h ? Number(n) : 0) + 1; guarda('vl-uso', h + '|' + t); return t;
+}
+function mostra(tela) { $('inicio').hidden = tela !== 'inicio'; $('tocando').hidden = tela === 'inicio'; }
+
+async function acesa() { try { trava = await navigator.wakeLock?.request('screen') } catch {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('tocando').hidden) { acesa(); mic?.ctx.resume(); } });
+
+function limpaTela(t) {
+  musica = null; idx = -2; $('letra').className = ''; $('letra').replaceChildren(); $('agora').textContent = ''; $('depois').textContent = '';
+  $('titulo').textContent = t; $('artista').textContent = ''; poeCapa('');
+}
+function poeCapa(u) {
+  const ok = /^https:\/\//.test(u); $('capa').hidden = true; $('semcapa').hidden = false;
+  if (ok) { $('capa').onload = () => { $('capa').hidden = false; $('semcapa').hidden = true }; $('capa').src = u; } else $('capa').removeAttribute('src');
+}
+
+// ---------- microfone ----------
+async function ligaMic() {
+  if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error(), { name: 'SemMic' });
+  const Ctx = window.AudioContext || window.webkitAudioContext, ctx = new Ctx();
+  ctx.resume();
+  let fluxo;
+  try {
+    fluxo = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+    const src = 'registerProcessor("cap",class extends AudioWorkletProcessor{process(i){const c=i[0][0];if(c)this.port.postMessage(c.slice());return true}})';
+    const u = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    await ctx.audioWorklet.addModule(u); URL.revokeObjectURL(u);
+  } catch (e) { fluxo?.getTracks().forEach(t => t.stop()); ctx.close(); throw e }
+  const no = new AudioWorkletNode(ctx, 'cap'), mudo = ctx.createGain(); mudo.gain.value = 0;
+  ctx.createMediaStreamSource(fluxo).connect(no).connect(mudo).connect(ctx.destination);
+  let soma = 0, n = 0;
+  no.port.onmessage = ({ data }) => {
+    if (coletor) { coletor.partes.push(data); coletor.n += data.length; if (coletor.n >= coletor.quer) { const c = coletor; coletor = null; c.fim(c) } }
+    for (const v of data) soma += v * v; n += data.length;
+    if (n >= ctx.sampleRate / 10) { volume(Math.sqrt(soma / n)); soma = n = 0 }
+  };
+  return { ctx, fluxo };
+}
+function desligaMic() { mic?.fluxo.getTracks().forEach(t => t.stop()); mic?.ctx.close(); mic = null; coletor = null }
+const SOM = 0.0012;
+function volume(r) {
+  $('nivel').firstElementChild.style.transform = `scaleX(${Math.min(1, Math.sqrt(r) * 2.2)})`;
+  volume.atual = r;
+  // Vão entre faixas: 1,2 s bem abaixo da média e depois o som volta.
+  if (r < Math.max(SOM, media * 0.18)) { if (++baixo >= 12) houveVao = true }
+  else {
+    baixo = 0; media = media ? media * 0.98 + r * 0.02 : r;
+    if (houveVao) { houveVao = false; if (musica && agoraMs() - ultima > 30000) proxima = agoraMs() + 1500; else if (!musica && proxima === Infinity) proxima = agoraMs() + 1500 }
+  }
+}
+volume.atual = 0;
+const grava = () => new Promise(fim => { coletor = { partes: [], n: 0, quer: mic.ctx.sampleRate * CLIPE, t0: agoraMs(), fim } });
+
+// ---------- reconhecer ----------
+async function escuta() {
+  if (ocupado || !mic) return;
+  const s = sessao; ocupado = true; proxima = Infinity;
+  try {
+    const t = agoraMs(); 
+    while (volume.atual < SOM) {
+      if (agoraMs() - t > 8000) diz('Não ouço nada. Chegue mais perto da caixa de som.');
+      else if (!musica) diz('Esperando o som…');
+      await new Promise(r => setTimeout(r, 200)); if (s !== sessao) return;
+    }
+    diz(musica ? 'Conferindo a música…' : 'Ouvindo 10 segundos…');
+    const c = await grava(); if (s !== sessao) return;
+    if (!musica) diz('Procurando a música…');
+    const pcm = new Float32Array(c.n); let o = 0; for (const p of c.partes) { pcm.set(p, o); o += p.length }
+    ultima = agoraMs(); const uso = $('chave').value.trim() ? 0 : contaUso();
+    const m = await Motor.reconhece({ arquivo: Motor.wav(pcm, mic.ctx.sampleRate), chave: $('chave').value.trim() });
+    if (s !== sessao) return;
+    if (!m) return falhou();
+    erros = 0; await toca(m, c.t0, s);
+    if (s === sessao && uso >= GRATIS - 2) diz($('msg').textContent + ` Busca grátis ${uso} de ${GRATIS} hoje.`);
+  } catch (e) { if (s === sessao) erro(e) }
+  finally { if (s === sessao) ocupado = false }
+}
+function falhou() {
+  erros++; const passou = musica && pos() > (musica.duracao || 1e9);
+  if (!musica || passou) limpaTela('Não achei a música');
+  const max = $('chave').value.trim() ? 6 : 2;
+  if (erros < max) { proxima = agoraMs() + 8000 * erros; diz('Não achei. Vou tentar de novo.') }
+  else diz(musica ? 'Não consegui conferir. A letra segue.' : 'Toque em Ouvir de novo ou busque pelo nome.');
+}
+function erro(e) {
+  if (!musica) limpaTela('Não deu certo');
+  if (e.codigo === 901 || e.codigo === 902) diz('As buscas grátis de hoje acabaram. Pare e use Buscar pelo nome.');
+  else if (e.codigo === 900) diz('A chave da AudD não foi aceita. Confira em Ajustes.');
+  else if (e.codigo) { console.warn(e.codigo, e.message); diz('O serviço recusou o som. Toque em Ouvir de novo.') }
+  else diz('Sem resposta da internet. Toque em Ouvir de novo.');
+}
+
+async function toca(m, t0, s) {
+  const mesma = musica && musica.titulo === m.titulo && musica.artista === m.artista;
+  inicio = t0 - m.ponto * 1000;
+  if (mesma) { idx = -2; diz('Letra no ponto certo.'); agenda(); return }
+  limpaTela(m.titulo); $('artista').textContent = [m.artista, m.album].filter(Boolean).join(' · ');
+  musica = { ...m, linhas: m.linhas || [], simples: m.simples || '' };
+  poeCapa(m.capa || ''); if (!m.capa) Motor.capa(m).then(u => { if (s === sessao && musica?.titulo === m.titulo) poeCapa(u) });
+  if (!m.linhas) {
+    diz('Buscando a letra…');
+    let l; try { l = await Motor.letra(m) } catch { if (s !== sessao) return; agenda(); diz('O banco de letras não respondeu.'); return }
+    if (s !== sessao) return;
+    if (l) { musica.linhas = l.linhas; musica.simples = l.simples; musica.instrumental = l.instrumental; musica.duracao ||= l.duracao }
+  }
+  desenha(); agenda();
+}
+// Próxima checagem: fim da faixa. Com chave própria, também a cada 60 s.
+function agenda() {
+  if (!mic || !musica) return;
+  const fim = musica.duracao ? Math.max(8, musica.duracao - pos() + 4) : 150;
+  proxima = agoraMs() + 1000 * ($('chave').value.trim() ? Math.min(60, fim) : fim);
+}
+function desenha() {
+  const L = $('letra'); idx = -2; L.replaceChildren(); L.className = '';
+  const p = t => { const e = document.createElement('p'); e.textContent = t; L.append(e) };
+  if (musica.linhas.length) { musica.linhas.forEach(l => p(l.texto || '♪')); diz('Letra no tempo da música.') }
+  else if (musica.simples) { L.className = 'solta'; musica.simples.split('\n').forEach(p); diz('Esta letra não tem tempo marcado. Role com o dedo.') }
+  else diz(musica.instrumental ? 'Música instrumental, sem letra.' : 'Achei a música, mas não a letra.');
+  L.scrollTop = 0;
+}
+
+// ---------- relógio da letra ----------
+function quadro() {
+  if (musica?.linhas.length) {
+    const t = pos(); let i = -1; while (i + 1 < musica.linhas.length && musica.linhas[i + 1].t <= t) i++;
+    if (i !== idx) {
+      const L = $('letra'), ps = L.children; ps[idx]?.classList.remove('on'); idx = i; const e = ps[Math.max(i, 0)];
+      ps[i]?.classList.add('on');
+      if (e && agoraMs() - rolou > 4000) L.scrollTo({ top: e.offsetTop - L.offsetTop - L.clientHeight * .4 + e.offsetHeight / 2, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      pintaHolo();
+    }
+  }
+  if (agoraMs() >= proxima) escuta();
+}
+setInterval(quadro, 60);
+for (const ev of ['touchmove', 'wheel']) $('letra').addEventListener(ev, () => { rolou = agoraMs() }, { passive: true });
+
+function pintaHolo() {
+  if ($('holo').hidden) return;
+  const l = musica?.linhas || [], a = $('agora');
+  a.textContent = l.length ? (l[idx]?.texto || '♪') : (musica?.titulo || 'Ouvindo…');
+  $('depois').textContent = l.length ? (l[idx + 1]?.texto || '') : (musica?.artista || '');
+  let f = Math.min(innerWidth * .17, innerHeight * .3, 150); const c = $('cena');
+  a.style.fontSize = f + 'px';
+  while (f > 22 && (c.scrollHeight > c.clientHeight || a.scrollWidth > c.clientWidth || a.offsetHeight > c.clientHeight * .7)) a.style.fontSize = (f *= .92) + 'px';
+}
+addEventListener('resize', pintaHolo);
+
+// ---------- botões ----------
+function abre(titulo) {
+  sessao++; ocupado = false; erros = 0; proxima = Infinity; ultima = -1e9; media = baixo = 0; houveVao = false;
+  $('nivel').hidden = $('denovo').disabled = false; limpaTela(titulo); mostra('tocando'); acesa(); return sessao;
+}
+function para() { sessao++; ocupado = false; proxima = Infinity; desligaMic(); musica = null; trava?.release?.().catch(() => {}); trava = null; saiHolo(); mostra('inicio') }
+
+$('ouvir').onclick = async () => {
+  const s = abre('Ouvindo…'); diz('Libere o microfone, se o celular pedir.');
+  try {
+    const m = await ligaMic(); if (s !== sessao) { m.fluxo.getTracks().forEach(t => t.stop()); m.ctx.close(); return }
+    mic = m; escuta();
+  } catch (e) {
+    if (s !== sessao) return; limpaTela('Sem microfone');
+    diz(e.name === 'NotAllowedError' ? 'O microfone está bloqueado. Libere nas permissões do navegador e tente de novo.' : 'Este navegador não liberou o microfone. Abra no Safari ou no Chrome.');
+  }
+};
+$('denovo').onclick = () => { if (temMic()) { erros = 0; escuta() } else { para(); $('ouvir').click() } };
+$('sair').onclick = para;
+$('exemplo').onclick = async () => {
+  const s = abre('Exemplo'); $('nivel').hidden = true; diz('Mandando um som de exemplo…'); const t0 = agoraMs();
+  try { contaUso(); const m = await Motor.reconhece({ url: 'https://audd.tech/example.mp3', chave: $('chave').value.trim() }); if (s !== sessao) return; m ? await toca(m, t0, s) : falhou() } catch (e) { if (s === sessao) erro(e) }
+};
+function muda(d) { ajuste = Math.round((ajuste + d) * 10) / 10; guarda('vl-ajuste', ajuste); idx = -2; [...$('letra').children].forEach(p => p.classList.remove('on')); mostraAjuste(); quadro() }
+function mostraAjuste() { $('ajuste').textContent = ajuste ? `Letra ${Math.abs(ajuste).toLocaleString('pt-BR')} s ${ajuste > 0 ? 'adiantada' : 'atrasada'}` : 'Ajuste do tempo' }
+mostraAjuste();
+$('menos').onclick = $('hmenos').onclick = () => muda(-.5); $('mais').onclick = $('hmais').onclick = () => muda(.5);
+
+const MODOS = [['deitado', 'Modo: acrílico'], ['espelho', 'Modo: espelho'], ['', 'Modo: normal']];
+let modo = Number(ler('vl-modo', 0)) % 3 || 0, some;
+function poeModo() { $('cena').className = MODOS[modo][0]; $('vira').textContent = MODOS[modo][1] }
+function barra() { $('hbar').hidden = false; clearTimeout(some); some = setTimeout(() => { $('hbar').hidden = true }, 5000) }
+function saiHolo() { $('holo').hidden = true; clearTimeout(some); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}) }
+$('irholo').onclick = () => { $('holo').hidden = false; poeModo(); barra(); pintaHolo(); document.documentElement.requestFullscreen?.().catch(() => {}) };
+$('holo').onclick = barra;
+$('vira').onclick = () => { modo = (modo + 1) % 3; guarda('vl-modo', modo); poeModo() };
+$('hsair').onclick = e => { e.stopPropagation(); saiHolo() };
+
+document.querySelectorAll('[data-fecha]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('abremontar').onclick = () => $('dmontar').showModal(); $('abrechave').onclick = () => $('dchave').showModal();
+$('abrebusca').onclick = () => { escolhida = null; $('btit').textContent = 'Qual música?'; $('fbusca').hidden = $('lista').hidden = false; $('comeca').hidden = true; $('bmsg').textContent = ''; $('dbusca').showModal() };
+let nb = 0;
+$('fbusca').onsubmit = async e => {
+  e.preventDefault(); const q = $('q').value.trim(); if (!q) return; const n = ++nb;
+  $('bmsg').textContent = 'Buscando…'; $('lista').replaceChildren();
+  try {
+    const v = await Motor.procura(q); if (n !== nb) return; $('bmsg').textContent = v.length ? '' : 'Nada com letra no tempo. Tente só o nome da música.';
+    for (const x of v) { const b = document.createElement('button'), s = document.createElement('small'); b.append(x.titulo); s.textContent = [x.artista, x.album].filter(Boolean).join(' · '); b.append(s);
+      b.onclick = () => { escolhida = x; $('btit').textContent = x.titulo; $('fbusca').hidden = $('lista').hidden = true; $('bmsg').textContent = 'Toque no botão quando a música começar.'; $('comeca').hidden = false }; $('lista').append(b) }
+  } catch { if (n === nb) $('bmsg').textContent = 'O banco de letras não respondeu. Tente de novo.' }
+};
+$('comeca').onclick = () => { $('dbusca').close(); const s = abre(escolhida.titulo); $('nivel').hidden = true; toca({ ...escolhida, ponto: 0 }, agoraMs(), s) };
+}
+</script>
+</body>
+</html>
