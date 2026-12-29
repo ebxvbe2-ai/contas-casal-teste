@@ -1,7 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>teste</title><button id="b">Testar</button><pre id="o"></pre><script src="motor.js"></script><script>
-b.onclick=async()=>{const d=t=>o.textContent+=t+"\n";try{
-const a=await(await fetch("https://raw.githubusercontent.com/shazamio/ShazamIO/master/examples/data/Gloria.ogg")).arrayBuffer();
-const x=await new AudioContext().decodeAudioData(a),s=x.sampleRate,c=x.getChannelData(0);d("audio "+x.duration.toFixed(1)+"s");
-for(const i of [30,60]){const m=await Motor.reconhece({arquivo:Motor.wav(c.slice(i*s,(i+10)*s),s)});d("trecho em "+i+"s -> "+JSON.stringify(m));
-if(m&&i==30){const l=await Motor.letra(m);d("letra: "+(l&&l.linhas.length)+" linhas, duracao "+(l&&l.duracao));d("capa itunes: "+!!(await Motor.capa(m)))}}
-}catch(e){d("ERRO "+e.codigo+" "+e.message)}d("FIM")}</script>

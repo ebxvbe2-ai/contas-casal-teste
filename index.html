@@ -30,7 +30,7 @@ h1,h2,p{margin:0}
 #ouvir:active{background:#fff}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .links button{background:#0003}
-@media(max-width:600px) and (orientation:portrait){.links{display:grid;grid-template-columns:1fr 1fr;width:100%}.links button{padding:0 6px;font-size:16px}}
+@media(max-width:600px) and (orientation:portrait){.links{display:grid;grid-template-columns:1fr 1fr;width:100%}.links button{padding:0 6px;font-size:16px}.links button:nth-child(3):has(+[hidden]){grid-column:1/3}}
 .nota{font-size:14px;line-height:1.4;max-width:42ch}
 /* tocando */
 #tocando{background:var(--preto);color:var(--gelo);height:100dvh;display:flex;flex-direction:column;gap:14px}
@@ -147,7 +147,7 @@ h2:focus{outline:0}
   <button data-fecha class="forte">Pronto</button>
 </div></dialog>
 
-<script src="motor.js"></script>
+<script src="motor.js?v=2"></script>
 <script>
 {
 const $ = i => document.getElementById(i), agoraMs = () => performance.now();
@@ -195,7 +195,7 @@ async function ligaMic() {
   ctx.createMediaStreamSource(fluxo).connect(no).connect(mudo).connect(ctx.destination);
   let soma = 0, n = 0;
   no.port.onmessage = ({ data }) => {
-    if (coletor) { coletor.partes.push(data); coletor.n += data.length; if (coletor.n >= coletor.quer) { const c = coletor; coletor = null; c.fim(c) } }
+    if (coletor) { coletor.partes.push(data); coletor.n += data.length; if (coletor.n >= coletor.quer) { const c = coletor; coletor = null; c.t1 = agoraMs(); c.fim(c) } }
     for (const v of data) soma += v * v; n += data.length;
     if (n >= ctx.sampleRate / 10) { volume(Math.sqrt(soma / n)); soma = n = 0 }
   };
@@ -235,7 +235,7 @@ async function escuta() {
     const m = await Motor.reconhece({ arquivo: Motor.wav(pcm, mic.ctx.sampleRate), chave: $('chave').value.trim() });
     if (s !== sessao) return;
     if (!m) return falhou();
-    erros = 0; await toca(m, c.t0, s);
+    erros = 0; await toca(m, c.t1, s);
     if (s === sessao && uso >= GRATIS - 2) diz($('msg').textContent + ` Busca grátis ${uso} de ${GRATIS} hoje.`);
   } catch (e) { if (s === sessao) erro(e) }
   finally { if (s === sessao) ocupado = false }
@@ -352,6 +352,8 @@ $('hsair').onclick = e => { e.stopPropagation(); saiHolo() };
 
 document.querySelectorAll('[data-fecha]').forEach(b => b.onclick = () => b.closest('dialog').close());
 $('abremontar').onclick = () => $('dmontar').showModal(); $('abrechave').onclick = () => $('dchave').showModal();
+// Endereço compartilhado: nada de chave aqui.
+if (/githack/.test(location.host)) $('abrechave').hidden = true;
 $('abrebusca').onclick = () => { escolhida = null; $('btit').textContent = 'Qual música?'; $('fbusca').hidden = $('lista').hidden = false; $('comeca').hidden = true; $('bmsg').textContent = ''; $('dbusca').showModal() };
 let nb = 0;
 $('fbusca').onsubmit = async e => {

@@ -44,7 +44,8 @@ const Motor = (() => {
     const m = r.result; if (!m) return null;
     const ap = m.apple_music, sp = m.spotify;
     return {
-      titulo: m.title, artista: m.artist, album: m.album || '', ponto: seg(m.timecode),
+      titulo: m.title, artista: m.artist, album: m.album || '', // Medido: o ponto marca o FIM do trecho, sem os décimos.
+      ponto: seg(m.timecode) + 0.8,
       duracao: (ap?.durationInMillis || sp?.duration_ms || 0) / 1000,
       capa: sp?.album?.images?.[0]?.url || ap?.artwork?.url?.replace('{w}', 600).replace('{h}', 600) || ''
     };
